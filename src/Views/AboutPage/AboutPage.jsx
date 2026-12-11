@@ -109,7 +109,7 @@ const AboutPage = () => {
               src={require("../../assests/images/2024.jpg")}
               alt=""
             ></img>
-            <h3>2024</h3>
+            <h3>2026</h3>
           </div>
         </div>
       </section>
@@ -121,7 +121,7 @@ const AboutPage = () => {
         <div className={`${styles["row"]}`}>
 	          <div className={`${styles["testimanial-col"]}`}>
 	            <img
-	              src={require("../../assests/images/captain-male2026.jpg")}
+	              src={require("../../assests/images/captain-male2027.JPG")}
 	              alt=""
 	            ></img>
             <div className={`${styles["testimanial-col-content"]}`}>
@@ -133,13 +133,13 @@ const AboutPage = () => {
                 down the days for great tournament filled with lasting
                 experiences.
               </p>
-              <h3>Chatura Gunawardena</h3>
+              <h3>Tharusha Madhubanu</h3>
               <h6>Captain</h6>
             </div>
           </div>
           <div className={`${styles["testimanial-col"]}`}>
             <img
-              src={require("../../assests/images/captain-female.jpg")}
+              src={require("../../assests/images/captain-female2027.JPG")}
               alt=""
             ></img>
             <div className={`${styles["testimanial-col-content"]}`}>
@@ -151,7 +151,7 @@ const AboutPage = () => {
                 participate in this tournament and take advantage of this
                 opportunity.
               </p>
-              <h3>Thulani Jayathilaka</h3>
+              <h3>Chenali Ranawana</h3>
               <h6>Captain</h6>
             </div>
           </div>
@@ -159,27 +159,27 @@ const AboutPage = () => {
         <div className={`${styles["row"]}`}>
           <div className={`${styles["testimanial-col"]}`}>
             <img
-              src={require("../../assests/images/viceCaptain-male2026.jpg")}
+              src={require("../../assests/images/viceCaptain-male2027.JPG")}
               alt=""
             ></img>
             <div className={`${styles["testimanial-col-content"]}`}>
               <p>
                 UMISF is not just about competition; it’s about passion, sportsmanship, and unforgettable moments on the court. Embrace the challenge, respect your opponents, and enjoy every rally. Whether you play to win or for the love of the game, this tournament is your chance to shine. Join us and make history!
               </p>
-              <h3>Hirun Wijerathne</h3>
+              <h3>Thamindu Ubeysekara</h3>
               <h6>Vice Captain</h6>
             </div>
           </div>
           <div className={`${styles["testimanial-col"]}`}>
             <img
-              src={require("../../assests/images/viceCaptain-female2026.jpg")}
+              src={require("../../assests/images/viceCaptain-female2027.JPG")}
               alt=""
             ></img>
             <div className={`${styles["testimanial-col-content"]}`}>
               <p>
                 UMISF is where the unexpected happens. New rivalries, new friendships, and moments that stick with you. This is your stage. Step in, play your game, and leave a mark.
               </p>
-              <h3>Kaveesha Liyanage</h3>
+              <h3>Sithmi Ranathunga</h3>
               <h6>Vice Captain</h6>
             </div>
           </div>

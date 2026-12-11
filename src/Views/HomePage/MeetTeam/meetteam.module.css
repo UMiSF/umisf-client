@@ -7,7 +7,7 @@
 }
 
 .team {
-  background-color: #012326;
+  background: linear-gradient(to right , #012326 , rgb(41, 6, 6) 98% );
   flex: 1 1 0;
   min-width: 0;
 }
@@ -39,7 +39,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2vw;
 }
 
 .team-photo img {
@@ -52,7 +51,7 @@
 
 @media screen and (max-width: 920px) {
   .team-container{
-    background-image: url('../../../assests/images/team-image-new.jpeg');
+    background: url('../../../assests/images/team-image-new-2027.jpg');
     background-attachment: fixed;
     background-size: contain;
     background-repeat: no-repeat;
@@ -63,7 +62,7 @@
   }
 
   .team {
-    background-color: rgba(48, 73, 105, 0.5);
+    background: rgba(28, 28, 29, 0.76);
   }
 }
 

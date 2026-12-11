@@ -25,10 +25,10 @@ const HeaderPage = () => {
   };
 
   const registerUniversityUrl = "/register/university";
-  const ageGroupChampionshipFormUrl = "https://forms.gle/rqwRDvPasvF7YE9D6";
+  const ageGroupChampionshipFormUrl = "#";
   const novicesMensDoubleBadmintonChampionshipFormUrl =
-    "https://forms.gle/ZdgffEmLopJcu2QcA";
-  const universityIndividualFormUrl = "https://forms.gle/MEvpUiKo9JFJv8dJ7";
+    "#";
+  const universityIndividualFormUrl = "#";
   const loadSideBar = () => {
     let display = document.querySelector("#navSideBar").style.display;
     display === "block"
