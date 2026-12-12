@@ -3,11 +3,11 @@ import HeaderPage from "../../HeaderPage/HeaderPage";
 import { REGISTRATIONS_OPEN } from "../../../constants/registrations";
 import styles from "./header.module.css";
 
-import image14 from "../../../assests/images/gallery/14.jpg";
-import image15 from "../../../assests/images/gallery/15.jpg";
-import image16 from "../../../assests/images/gallery/16.jpg";
-import image17 from "../../../assests/images/gallery/17.jpeg";
-import image18 from "../../../assests/images/gallery/18.jpg";
+import image14 from "../../../assests/images/gallery/30.jpg";
+import image15 from "../../../assests/images/gallery/31.jpg";
+import image16 from "../../../assests/images/gallery/32.jpg";
+import image17 from "../../../assests/images/gallery/29.jpg";
+import image18 from "../../../assests/images/gallery/20.jpg";
 
 
 // Import your background images (replace with your actual image paths)
@@ -64,12 +64,12 @@ const Header = () => {
             <div className={styles.preOrderPhotos}>
               <img
                 className={styles.preOrderPhoto}
-                src={require("../../../assests/images/tshirt-preorder-female.png")}
+                src={require("../../../assests/images/tshirt.jpeg")}/*2027 t shirt added to this section */
                 alt="UMiSF t-shirt female model"
               />
               <img
                 className={styles.preOrderPhoto}
-                src={require("../../../assests/images/tshirt-preorder-male.png")}
+                src={require("../../../assests/images/tshirt.jpeg")}/*2027 t shirt added to this section */
                 alt="UMiSF t-shirt male model"
               />
             </div>

@@ -7,17 +7,17 @@ const DrawsPage = () => {
     {
       name: "Age Group",
       label: "Draws & Schedule",
-      url: "https://docs.google.com/spreadsheets/d/1ljrlKdtYVsAvAYbcDrgcwb8tRVc_kwdc8IpWT-MOtDI/edit?gid=992639896#gid=992639896",
+      url: "#",
     },
     {
       name: "University Individual",
       label: "Draws & Schedule",
-      url: "https://docs.google.com/spreadsheets/d/1l1gxYxIHH1z6NkmlTQqq8zNo1L7lCwJ_nFf6-oPEDH4/edit?usp=drivesdk",
+      url: "#",
     },
     {
       name: "University Team",
       label: "Draws & Schedule",
-      url: "https://docs.google.com/spreadsheets/d/1nPzI6Tq64L4LDJNWERouyRe__vFGjWb_cIdqY3YDEpg/edit?usp=sharing",
+      url: "#",
     },
     // --- Future: uncomment and set url when published ---
     // { name: "University Staff", label: "Draws & Schedule", url: "https://docs.google.com/spreadsheets/d/1r6T6vozhdqDMiDk7HjqMXUeDtvAxaGxa/edit?usp=sharing" },
@@ -39,7 +39,7 @@ const DrawsPage = () => {
         <div className={`${styles["tournament-schedule"]}`}>
           <img src={require("../../assests/images/point.png")} alt="" />
           {"Kindly refer to the draws and "}
-          <a href="https://drive.google.com/file/d/1IQSIb67q2-XdCo49q5DbZ-LzddAUvK63/view?usp=drive_link" target="_blank" rel="noreferrer">
+          <a href="#" target="_blank" rel="noreferrer">
             Guidelines (PDF)
           </a>
           {" for your perusal."}

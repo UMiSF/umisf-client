@@ -9,7 +9,7 @@ const Tshirt = () => {
     <section className={`${styles["tshirt-container"]}`}>
       <div className={`${styles["tshirt-photo"]} ${styles["left"]}`}>
         <img
-          src={require("../../../assests/images/tshirt-preorder-female.png")}
+          src={require("../../../assests/images/tshirt.jpeg")}
           alt="UMiSF 2026 t-shirt pre-order female model"
         />
       </div>
@@ -31,7 +31,7 @@ const Tshirt = () => {
 
       <div className={`${styles["tshirt-photo"]} ${styles["right"]}`}>
         <img
-          src={require("../../../assests/images/tshirt-preorder-male.png")}
+          src={require("../../../assests/images/tshirt.jpg")}
           alt="UMiSF 2026 t-shirt pre-order male model"
         />
       </div>

@@ -60,43 +60,43 @@ function ContactUs() {
 
   const [captainMaleDetails] = useState([
     {
-      name: "Chatura Dissanayake",
+      name: "Tharusha Madhubanu",
       tag: "Captain",
-      phone: "+94 70 310 6793",
+      phone: "+94 70 110 5129",
       email: "",
       facebook: "",
       linkedin: "#",
-      image: "captain-male2026.jpg",
+      image: "captain-male2027.JPG",
     },
     {
-      name: "Hirun Wijesinghe",
+      name: "Thamindu Ubeysekara",
       tag: "Vice Captain",
-      phone: "+94 77 446 9602",
+      phone: "+94 71 154 2734",
       email: "Hirurash02@gmail.com",
       facebook: "https://www.facebook.com/share/1fohxb5Rpo/?mibextid=wwXIfr",
       linkedin: "",
-      image: "viceCaptain-male2026.jpg",
+      image: "viceCaptain-male2027.JPG",
     },
   ]);
 
   const [captainFeMaleDetails] = useState([
     {
-      name: "Thulani Jayathilake",
+      name: "Chenali Ranawana",
       tag: "Captain",
-      phone: "+94 70 310 6793",
+      phone: "+94 76 278 1695",
       email: "shdissanayake23@gmail.com",
       facebook: "https://www.facebook.com/share/17xtrCytKk/",
       linkedin: "https://www.linkedin.com/in/thulani-jayathilake-7913a629b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
-      image: "captain-female.jpg",
+      image: "captain-female2027.JPG",
     },
     {
-      name: "Kaveesha Liyanage",
+      name: "Sithmi Ranathunga",
       tag: "Vice Captain",
-      phone: "+94 76 060 8150",
+      phone: "+94 71 307 1193",
       email: "kavindipatabendige2002@gmail.com",
       facebook: "",
       linkedin: "",
-      image: "viceCaptain-female2026.jpg",
+      image: "viceCaptain-female2027.JPG",
     },
   ]);
 
