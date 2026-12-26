@@ -46,6 +46,11 @@
   .team-photo img{
     height: 400px;
   }
+  .team {
+    height: 40vw;
+    background-size: 100%;
+    width: 100%
+  }
 }
 
 @media screen and (max-width: 1190px) {

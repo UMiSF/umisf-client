@@ -76,6 +76,11 @@
   .UMiSF-container a {
     padding: 5px 15px;
   }
+
+  .UMiSF-container button {
+    font-size: 1.5em;
+    width: 100px;
+  }
 }
 
 @media screen and (max-width: 350px) {
@@ -90,5 +95,13 @@
 
   .UMiSF-container a {
     padding: 5px 15px;
+  }
+
+  .UMiSF-container {
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    align-self: center;
+    padding-left: 6%;
   }
 }
