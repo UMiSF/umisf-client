@@ -24,11 +24,10 @@ const HeaderPage = () => {
     setAnchorMobile(null);
   };
 
-  const registerUniversityUrl = "/register/university";
-  const ageGroupChampionshipFormUrl = "#";
-  const novicesMensDoubleBadmintonChampionshipFormUrl =
-    "#";
-  const universityIndividualFormUrl = "#";
+  const registerUniversityUrl = "https://forms.gle/3idsQ4xowaBBvkSdA";
+  const ageGroupChampionshipFormUrl = "https://forms.gle/7eKuyYmD2aCijxtf8";
+  const novicesMensDoubleBadmintonChampionshipFormUrl ="https://forms.gle/LnvjFnWzWwhqMS7R7";
+  const universityIndividualFormUrl = "https://forms.gle/hR7b62VQa7cCiCSR6";
   const loadSideBar = () => {
     let display = document.querySelector("#navSideBar").style.display;
     display === "block"
@@ -124,7 +123,7 @@ const HeaderPage = () => {
                         rel="noreferrer"
                         className={`${styles["drop-down-item"]}`}
                       >
-                        Age Group Championship - UMiSF 2026
+                        Age Group Championship - UMiSF 2027
                       </a>
                     </MenuItem>
                     <MenuItem onClick={handleCloseRegister}>
@@ -259,7 +258,7 @@ const HeaderPage = () => {
                         rel="noreferrer"
                         className={`${styles["drop-down-item-mobile"]}`}
                       >
-                        Age Group Championship - UMiSF 2026
+                        Age Group Championship - UMiSF 2027
                       </a>
                     </MenuItem>
                     <MenuItem onClick={handleCloseRegisterMobile}>
