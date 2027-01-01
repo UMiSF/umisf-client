@@ -62,16 +62,20 @@ const Header = () => {
           <h1>UMiSF</h1>
           <div className={styles.preOrderSection}>
             <div className={styles.preOrderPhotos}>
+            {/* 2027 t shirt added to this section
               <img
                 className={styles.preOrderPhoto}
-                src={require("../../../assests/images/tshirt.jpeg")}/*2027 t shirt added to this section */
+                src={require("../../../assests/images/tshirt.jpeg")}
                 alt="UMiSF t-shirt female model"
               />
-              <img
+            */}
+            {/* 2027 t shirt added to this section 
+               <img
                 className={styles.preOrderPhoto}
-                src={require("../../../assests/images/tshirt.jpeg")}/*2027 t shirt added to this section */
+                src={require("../../../assests/images/tshirt.jpeg")}
                 alt="UMiSF t-shirt male model"
               />
+            */}
             </div>
             <div className={styles.headerButtons}>
               {REGISTRATIONS_OPEN ? (
