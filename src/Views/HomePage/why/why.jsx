@@ -2,13 +2,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 import styles from "./why.module.css";
 
+// Events open for registration in 2027.
 const CHAMPIONSHIPS = [
   "All Island Age Group",
-  "University",
-  "University Staff",
-  "Invitational School",
-  "Club Team",
-  "Novices",
+  "University Team",
+  "University Individual",
+  "Novices Men’s Doubles",
 ];
 
 const Why = () => (
