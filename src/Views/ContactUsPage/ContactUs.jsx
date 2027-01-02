@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { HOTLINE } from "../../constants/hotline";
 import styles from "./contactus.module.css";
 import Footer from "../HomePage/Footer/footer";
 import PageHero from "../../common/PageHero/PageHero";
@@ -116,8 +117,8 @@ function ContactUs() {
             <h2 className="site-heading">Send Us a Message</h2>
             <p className="site-text">
               For urgent questions, call the hotline on{" "}
-              <a className={styles.hotline} href="tel:+94706550022">
-                070 655 0022
+              <a className={styles.hotline} href={HOTLINE.href}>
+                {HOTLINE.label}
               </a>
               .
             </p>

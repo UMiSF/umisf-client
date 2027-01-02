@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import logo from "../../../assests/images/umisf_logo.png";
+import { HOTLINE } from "../../../constants/hotline";
 import styles from "./footer.module.css";
 
 const QUICK_LINKS = [
@@ -48,9 +49,9 @@ const Footer = () => (
         ))}
       </nav>
       <div>
-        <a className={styles.hotline} href="tel:+94706550022">
+        <a className={styles.hotline} href={HOTLINE.href}>
           <span>Hotline</span>
-          070 655 0022
+          {HOTLINE.label}
         </a>
         <div className={styles.social}>
           {SOCIAL_LINKS.map(({ label, icon, url }) => (
