@@ -1,125 +1,69 @@
 .member {
-  width: 15vw;
-  text-align: center;
-  color: black;
+  min-width: 0;
+  font-family: var(--site-body);
+  color: var(--site-ink);
 }
 
-.member-img img {
-  width: 130px;
-  border-radius: 50%;
+.member img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--site-radius);
 }
 
-.member-info {
-  margin-top: 0.8vw;
-  transition: ease-in-out 0.7s;
+.member h3 {
+  margin: 16px 0 2px;
+  font-family: var(--site-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
 }
 
-.member-info p {
-  line-height: 2vw;
-  font-size: 1vw;
-  font-weight: bold;
-  font-family: "Hind";
+.member p {
+  margin: 0;
+  font-family: var(--site-body);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--site-ink-soft);
 }
 
-.member-info div {
-  font-size: 1vw;
-  font-family: "Hind";
+.phone {
+  display: inline-block;
+  padding: 8px 0;
+  font-family: var(--site-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--site-primary);
+  text-decoration: none;
 }
 
-.social i {
-  padding: 0.7vw;
-  font-size: 1vw;
+.phone:hover {
+  color: var(--site-primary-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-@media (max-width: 920px) {
-  .member-info p {
-    font-size: 1.2vw;
-  }
-  .member-info div {
-    font-size: 1.2vw;
-  }
-
-  .social i {
-    font-size: 1.2vw;
-  }
+.social {
+  display: flex;
+  gap: 4px;
+  margin-left: -10px;
 }
 
-@media (max-width: 720px) {
-  .member-info p {
-    font-size: 1.5vw;
-  }
-  .member-info div {
-    font-size: 1.5vw;
-  }
-
-  .social i {
-    font-size: 1.5vw;
-  }
-
-  .member-img img {
-    width: 100px;
-  }
-
-  .member {
-    width: 18vw;
-  }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.375rem;
+  color: var(--site-primary);
+  text-decoration: none;
 }
 
-@media (max-width: 620px) {
-  .member-info p {
-    font-size: 1.7vw;
-  }
-  .member-info div {
-    font-size: 1.7vw;
-  }
-
-  .social i {
-    font-size: 1.7vw;
-  }
-}
-
-@media (max-width: 520px) {
-  .member-info p {
-    font-size: 1.8vw;
-  }
-  .member-info div {
-    font-size: 1.8vw;
-  }
-
-  .social i {
-    font-size: 1.8vw;
-  }
-
-  .member {
-    width: 25vw;
-  }
-}
-
-@media (max-width: 420px) {
-  .member-info p {
-    font-size: 3vw;
-  }
-  .member {
-    width: 34vw;
-  }
-  .member-info div {
-    font-size: 2vw;
-  }
-
-  .social i {
-    font-size: 2vw;
-  }
-}
-
-@media (max-width: 320px) {
-  .member-info p {
-    font-size: 3vw;
-  }
-  .member-info div {
-    font-size: 3vw;
-  }
-
-  .social i {
-    font-size: 3vw;
-  }
+.social a:hover {
+  color: var(--admin-pink);
 }

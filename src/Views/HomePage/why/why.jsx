@@ -1,34 +1,41 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import styles from "./why.module.css";
 
-const Why = () => {
-  return (
-    <div className={`${styles["why-container"]}`}>
-      <div className={`${styles["why-title"]}`}>
-        ABOUT <p style={{ display: "inline-block", color: "#025373" }}>UMiSF</p>
-      </div>
-      <div className={`${styles["why-desc"]}`}>
-        <p>
-          UMiSF is the annual badminton tournament organized by Mora Badminton. It is conducted under 5 main
-          categories; <b>All island age group badminton championship</b>,{" "}
-          <b>University badminton championship</b>,{" "}
-          <b>University staff badminton championship</b>,{" "}
-          <b>Invitational school badminton championship</b>, {" "}
-          <b>Club team badminton championship </b>, and{" "}
-          <b>Novices badminton championship</b>. We warmly welcome badminton
-          enthusiasts from across the island to come together in a spirit of
-          friendly competition and sportsmanship, to showcase their skills, with
-          the intention of facilitating connections among individuals who share
-          a passion for badminton.
+const CHAMPIONSHIPS = [
+  "All Island Age Group",
+  "University",
+  "University Staff",
+  "Invitational School",
+  "Club Team",
+  "Novices",
+];
+
+const Why = () => (
+  <section className="site-section site-section--surface">
+    <div className={`site-wrap ${styles.layout}`}>
+      <div>
+        <h2 className="site-heading">About UMiSF</h2>
+        <p className="site-text">
+          UMiSF is the annual badminton tournament organized by Mora Badminton. We warmly welcome
+          badminton enthusiasts from across the island to come together in a spirit of friendly
+          competition and sportsmanship, to showcase their skills, with the intention of
+          facilitating connections among individuals who share a passion for badminton.
         </p>
-      </div>
-      <div className={`${styles["why-view-more"]}`}>
-        <a href="/about" type="button">
+        <Link to="/about" className={`site-btn site-btn--outline ${styles.more}`}>
           Read More
-        </a>
+        </Link>
+      </div>
+      <div>
+        <h3 className={styles.listTitle}>Badminton championships</h3>
+        <ul className={styles.list}>
+          {CHAMPIONSHIPS.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default Why;

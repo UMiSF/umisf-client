@@ -1,131 +1,77 @@
-.contct-us-form{
-    margin:8vw;
-    padding: 7vw;
-    padding-top: 5vw;
-    border: 0.5px rgb(224, 220, 220) solid;
-    background-color: #F1F4F6;
+.members {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 24px;
 }
 
-.label{
-    font-size: 1vw;
-    font-family: 'Hind';
-    font-weight: bold;
+.formLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 32px clamp(32px, 6vw, 96px);
 }
 
-.input{
-    font-size: 0.9vw;
+.hotline {
+  font-weight: 600;
+  color: var(--site-primary);
+  white-space: nowrap;
 }
 
-.send-button{
-    width:150px;
-    margin-top: 15px;
-    font-size: 1vw;
-    font-family:'Hind';
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
-.headerDiv{
-    background-image:linear-gradient(to right,rgba(0,0,0,0.5),rgba(9, 132, 227,0.4)),
-                url('../../assests/images/R.jpeg');
-    color:white;
-    width:100%;
-    height:57vh;
-    background-size: cover;
-    text-align: center;
-    background-position:top;
+.wide {
+  grid-column: 1 / -1;
 }
 
-
-
-.UMiSF-container{
-    width:100%;
-    position: relative;
-    top:45%;
-    padding-left: 6%;
-    z-index: 0;
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--site-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--site-ink);
 }
 
-.UMiSF-container h1{
-    color:white;
-    font-size: 50px;
-    font-weight: bold;
-    font-family: 'roboto';
+.field input,
+.field textarea {
+  min-height: 48px;
+  border: 1px solid #7c959d;
+  border-radius: var(--site-radius);
+  background-color: #fff;
+  font-family: var(--site-body);
+  font-size: 1rem;
+  color: var(--site-ink);
 }
 
-
-.container{
-    display: flex;
-    justify-content: center;
-    flex-direction: row;
-    width: 100%;
-    padding-top: 1.5vw;
-    /* height: 15vw; */
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--site-primary);
+  box-shadow: 0 0 0 3px rgba(2, 83, 115, 0.25);
 }
 
-.captain-contaier{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+.field :global(.invalid-feedback) {
+  font-family: var(--site-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: #a81036;
 }
 
-.captains,.vice-captains{
-    display:inline-flex;
+@media (max-width: 860px) {
+  .members {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 16px;
+  }
+
+  .formLayout {
+    grid-template-columns: 1fr;
+  }
 }
 
-.member{
-    margin: 1vw 2vw;
+@media (max-width: 480px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
 }
-
-@media (max-width: 920px) {
-    .label{
-        font-size: 1.3vw;
-    }
-}
-
-@media (max-width: 720px) {
-    .label{
-        font-size: 1.6vw;
-    }
-}
-
-@media (max-width: 620px) {
-    .label{
-        font-size: 1.8vw;
-    }
-
-    .input{
-        font-size: 2vw;
-    }
-}
-
-@media (max-width: 520px) {
-    .label{
-        font-size: 2.3vw;
-    }
-
-    .container{
-        display: block;
-    }
-
-    .member{
-        padding: 0 5vw;
-    }
-    .input{
-        font-size: 2.3vw;
-    }
-}
-
-@media (max-width: 420px) {
-    .label{
-        font-size: 3vw;
-    }
-
-    .input{
-        font-size: 2.5vw;
-    }
-}
-
-@media (max-width: 320px) {
-    
-}
-
-

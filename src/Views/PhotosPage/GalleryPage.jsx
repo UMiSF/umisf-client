@@ -2,10 +2,18 @@ import React, { useEffect } from 'react';
 import Styles from './GalleryPage.module.css';
 import AlbumCard from './AlbumCard';
 import { useState } from 'react';
-import HeaderPage from '../HeaderPage/HeaderPage';
+import PageHero from '../../common/PageHero/PageHero';
+import PhotoGrid from '../../common/PhotoGrid/PhotoGrid';
+import heroImage from '../../assests/images/gallery/32.jpg';
 import Footer from '../HomePage/Footer/footer';
 import { message } from 'antd';
 import Axios from "axios";
+
+// Shown until albums are added through the admin gallery.
+const BUNDLED_PHOTOS = [
+  "20.jpg", "21.jpg", "26.jpg", "22.jpg", "23.jpg", "25.jpg", "24.jpg",
+  "28.jpg", "19.jpg", "27.jpg", "29.jpg", "30.jpg", "31.jpg", "32.jpg",
+];
 
 const GalleryPage = () => {
   const [photos, setPhotos] = useState([]);
@@ -32,34 +40,24 @@ const GalleryPage = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  return (
-    <div className={`${Styles['body']}`}>
-      <div className={`${Styles['cover-img']}`}>
-        <HeaderPage />
-        <div className={`${Styles['cover-title']}`}>
-          <h1 id="h1" className={`${Styles['typing-demo']}`}>
-            {' '}
-            MEMORIES ....
-          </h1>
-          <div className={`${Styles['bottom-para']}`}>
-            <p>Let's dive into our good old days!</p>
-          </div>
-        </div>
-      </div>
-      <div className={`${Styles['gallery']} `}>
-        <div className={`${Styles['gallery-content']} `}>
-          {loading ? (
-            <p style={{ textAlign: "center", padding: "2rem" }}>Loading albums...</p>
-          ) : photos?.length > 0 ? (
-            photos.map((obj, index) => (
-              <AlbumCard key={index} title={obj.year} photos={obj.photos} />
-            ))
-          ) : (
-            <p style={{ textAlign: "center", padding: "2rem" }}>No photo albums yet.</p>
-          )}
-        </div>
-      </div>
+  const hasAlbums = photos.length > 0;
 
+  return (
+    <div>
+      <PageHero title="Memories" intro="Let’s dive into our good old days!" image={heroImage} />
+      <section className="site-section">
+        <div className="site-wrap">
+          {loading && <p className="site-text">Loading albums…</p>}
+          {!loading && hasAlbums && (
+            <div className={Styles['gallery-content']}>
+              {photos.map((album) => (
+                <AlbumCard key={album.year} title={album.year} photos={album.photos} />
+              ))}
+            </div>
+          )}
+          {!loading && !hasAlbums && <PhotoGrid photos={BUNDLED_PHOTOS} />}
+        </div>
+      </section>
       <Footer />
     </div>
   );

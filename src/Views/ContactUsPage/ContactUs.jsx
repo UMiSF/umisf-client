@@ -1,60 +1,50 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import styles from "./contactus.module.css";
 import Footer from "../HomePage/Footer/footer";
-import Header from "../HeaderPage/HeaderPage";
+import PageHero from "../../common/PageHero/PageHero";
+import captainMalePhoto from "../../assests/images/captain-male-2027-web.jpg";
+import viceCaptainMalePhoto from "../../assests/images/viceCaptain-male-2027-web.jpg";
+import captainFemalePhoto from "../../assests/images/captain-female-2027-web.jpg";
+import viceCaptainFemalePhoto from "../../assests/images/viceCaptain-female-2027-web.jpg";
+import heroImage from "../../assests/images/R.jpeg";
 import Member from "./Member/memberComponent";
 import { message } from "antd";
 import Axios from "axios";
 import { Form } from "react-bootstrap";
+
+const createEmptyFeedback = () => ({
+  firstName: "",
+  lastName: "",
+  email: "",
+  message: "",
+  sentDate: new Date(),
+});
+
 function ContactUs() {
-  const [feedback, setFeedback] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    message: "",
-    sentDate: new Date(),
-  });
+  const [feedback, setFeedback] = useState(createEmptyFeedback);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [validated, setValidated] = useState(false); //form validation
 
-  useEffect(() => {
-    if (isSubmitting) {
-      // show loading message
-      message.loading("Submitting form...");
-    }
-  }, [isSubmitting]);
-
   async function handleSubmit(e) {
     e.preventDefault();
-    console.log("Form submitted: ", feedback);
-
-    const form = e.currentTarget;
-    //form validation
-    if (form.checkValidity() === false) {
-      e.stopPropagation();
-    }
     setValidated(true);
+    if (!e.currentTarget.checkValidity()) return;
 
-    if (!Object.values(feedback).includes("")) {
-      setIsSubmitting(true);
-
-      try {
-        await Axios.post(
-          process.env.REACT_APP_API_URL + "/feedbacks/add",
-          { feedbackData: feedback },
-          {
-            headers: {},
-          }
-        );
-
-   
-          window.location.reload(true);
-     
-      } catch (error) {
-        console.log("Error: ", error);
-        message.error(error.response?.data?.message || error.message || "Failed to send.");
-      }
+    setIsSubmitting(true);
+    try {
+      await Axios.post(process.env.REACT_APP_API_URL + "/feedbacks/add", {
+        feedbackData: feedback,
+      });
+      setFeedback(createEmptyFeedback());
+      setValidated(false);
+      message.success("Message sent. Thank you for contacting us.");
+    } catch (error) {
+      message.error(
+        error.response?.data?.message || "Your message was not sent. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -66,7 +56,7 @@ function ContactUs() {
       email: "",
       facebook: "",
       linkedin: "#",
-      image: "captain-male2027.JPG",
+      image: captainMalePhoto,
     },
     {
       name: "Thamindu Ubeysekara",
@@ -75,7 +65,7 @@ function ContactUs() {
       email: "Hirurash02@gmail.com",
       facebook: "https://www.facebook.com/share/1fohxb5Rpo/?mibextid=wwXIfr",
       linkedin: "",
-      image: "viceCaptain-male2027.JPG",
+      image: viceCaptainMalePhoto,
     },
   ]);
 
@@ -87,7 +77,7 @@ function ContactUs() {
       email: "shdissanayake23@gmail.com",
       facebook: "https://www.facebook.com/share/17xtrCytKk/",
       linkedin: "https://www.linkedin.com/in/thulani-jayathilake-7913a629b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
-      image: "captain-female2027.JPG",
+      image: captainFemalePhoto,
     },
     {
       name: "Sithmi Ranathunga",
@@ -96,125 +86,112 @@ function ContactUs() {
       email: "kavindipatabendige2002@gmail.com",
       facebook: "",
       linkedin: "",
-      image: "viceCaptain-female2027.JPG",
+      image: viceCaptainFemalePhoto,
     },
   ]);
 
+  const updateField = (field) => (e) => {
+    const { value } = e.target;
+    setFeedback((previous) => ({ ...previous, [field]: value }));
+  };
+
   return (
     <div>
-      <div className={`${styles["headerDiv"]}`}>
-        <Header />
+      <PageHero title="Contact Us" image={heroImage} imagePosition="center top" />
 
-        <div className={`${styles["UMiSF-container"]}`}>
-          <h1>Contact Us</h1>
+      <section className="site-section site-section--surface">
+        <div className="site-wrap">
+          <h2 className="site-heading">Team Captains</h2>
+          <div className={styles.members}>
+            {[...captainMaleDetails, ...captainFeMaleDetails].map((captain) => (
+              <Member key={captain.name} details={captain} />
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className={`${styles["container"]}`}>
-        <div className={`${styles["captain-contaier"]}`}>
-          {captainMaleDetails.map((captain, index) => (
-            <div className={`${styles["member"]}`}>
-              <Member details={captain} />
-            </div>
-          ))}
-        </div>
-        <div className={`${styles["captain-contaier"]}`}>
-          {captainFeMaleDetails.map((captain, index) => (
-            <div className={`${styles["member"]}`}>
-              <Member details={captain} />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`${styles["contct-us-form"]}`}>
-        <Form className="needs-validation" noValidate validated={validated} onSubmit={handleSubmit}>
-          <div className="form-row">
-            <div className="col-md-4 mb-3">
-              <label className={`${styles["label"]}`} htmlfor="Firstname">
-                First name
-              </label>
+      <section className="site-section">
+        <div className={`site-wrap ${styles.formLayout}`}>
+          <div>
+            <h2 className="site-heading">Send Us a Message</h2>
+            <p className="site-text">
+              For urgent questions, call the hotline on{" "}
+              <a className={styles.hotline} href="tel:+94706550022">
+                070 655 0022
+              </a>
+              .
+            </p>
+          </div>
+          <Form
+            className={`needs-validation ${styles.form}`}
+            noValidate
+            validated={validated}
+            onSubmit={handleSubmit}
+          >
+            <div className={styles.field}>
+              <label htmlFor="Firstname">First name</label>
               <input
                 type="text"
-                className={`${styles["input"]} form-control`}
-                style={{ fontFamily: "Hind" }}
+                className="form-control"
                 id="Firstname"
-                placeholder="First name"
+                name="firstName"
+                autoComplete="given-name"
                 required
-                onChange={(e) => {
-                  setFeedback((prevValue) => {
-                    return { ...prevValue, firstName: e.target.value };
-                  });
-                }}
+                onChange={updateField("firstName")}
                 value={feedback.firstName}
               />
-              <div className="valid-feedback">Looks good!</div>
+              <div className="invalid-feedback">Enter your first name.</div>
             </div>
-            <div className="col-md-4 mb-3">
-              <label className={`${styles["label"]}`} htmlfor="Lastname">
-                Last name
-              </label>
+            <div className={styles.field}>
+              <label htmlFor="Lastname">Last name</label>
               <input
                 type="text"
-                className={`${styles["input"]} form-control`}
-                style={{ fontFamily: "Hind" }}
+                className="form-control"
                 id="Lastname"
-                placeholder="Last name"
+                name="lastName"
+                autoComplete="family-name"
                 required
-                onChange={(e) => {
-                  setFeedback((prevValue) => {
-                    return { ...prevValue, lastName: e.target.value };
-                  });
-                }}
+                onChange={updateField("lastName")}
                 value={feedback.lastName}
               />
-              <div className="valid-feedback">Looks good!</div>
+              <div className="invalid-feedback">Enter your last name.</div>
             </div>
-            <div className="col-md-4 mb-3">
-              <label className={`${styles["label"]}`} htmlfor="Email">
-                Email
-              </label>
+            <div className={`${styles.field} ${styles.wide}`}>
+              <label htmlFor="Email">Email</label>
               <input
                 type="email"
-                className={`${styles["input"]} form-control`}
-                style={{ fontFamily: "Hind" }}
+                className="form-control"
                 id="Email"
-                placeholder="Email"
+                name="email"
+                autoComplete="email"
+                spellCheck={false}
                 required
-                onChange={(e) => {
-                  setFeedback((prevValue) => {
-                    return { ...prevValue, email: e.target.value };
-                  });
-                }}
+                onChange={updateField("email")}
                 value={feedback.email}
               />
+              <div className="invalid-feedback">Enter a valid email address.</div>
             </div>
-          </div>
-          <div className="form-row">
-            <label className={`${styles["label"]}`} for="message">
-              Message
-            </label>
-            <textarea
-              className={`${styles["input"]} form-control`}
-              style={{ fontFamily: "Hind" }}
-              id="message"
-              placeholder="Type your message here.."
-              rows="3"
-              required
-              onChange={(e) => {
-                setFeedback((prevValue) => {
-                  return { ...prevValue, message: e.target.value };
-                });
-              }}
-              value={feedback.message}
-            ></textarea>
-          </div>
-
-          <button className={`${styles["send-button"]} btn btn-primary`} type="submit">
-            Send
-          </button>
-        </Form>
-      </div>
+            <div className={`${styles.field} ${styles.wide}`}>
+              <label htmlFor="message">Message</label>
+              <textarea
+                className="form-control"
+                id="message"
+                name="message"
+                rows="5"
+                required
+                onChange={updateField("message")}
+                value={feedback.message}
+              ></textarea>
+              <div className="invalid-feedback">Write your message.</div>
+            </div>
+            <div className={styles.wide}>
+              <button className="site-btn site-btn--primary" type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Sending…" : "Send Message"}
+              </button>
+            </div>
+          </Form>
+        </div>
+      </section>
       <Footer />
     </div>
   );

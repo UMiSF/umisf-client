@@ -1,32 +1,47 @@
-import React from 'react'
-import styles from './membercomponent.module.css'
+import React from "react";
+import styles from "./membercomponent.module.css";
 
-function Member(props) {
-  let Pic = require( `../../../assests/images/${props.details.image}`)
+const hasLink = (value) => Boolean(value) && value !== "#";
+
+function Member({ details }) {
+  const { name, tag, phone, email, facebook, linkedin, image } = details;
+  const socialLinks = [
+    { label: "Email", icon: "bxl-gmail", href: hasLink(email) ? `mailto:${email}` : "" },
+    { label: "Facebook", icon: "bxl-facebook", href: facebook },
+    { label: "LinkedIn", icon: "bxl-linkedin", href: linkedin },
+  ].filter(({ href }) => hasLink(href));
+
   return (
-    <div className={`${styles['member']}`}>
-      <div className={`${styles['member-img']}`}>
-          <img className={`${styles['mem-img']}`} src={Pic} alt="" />
-      </div>
-      <div className={`${styles['member-info']}`}>
-        <p>{props.details.name}</p>
-        <div>{props.details.tag}</div>
-        <div>{props.details.phone}</div>
-        <div className={`${styles['social']}`}>
-          <a href={`mailto:${props.details.email}`} target="_blank" rel="noreferrer">
-          <i class='bx bxl-gmail' ></i>
-          </a>
-          <a href={props.details.facebook} target="_blank" rel="noreferrer">
-            <i className="bx bxl-facebook"></i>
-          </a>
-          <a href={props.details.linkedin} target="_blank" rel="noreferrer">
-            <i className="bx bxl-linkedin"></i>
-          </a>
+    <article className={styles.member}>
+      <img
+        src={image}
+        alt={name}
+        width="750"
+        height="1000"
+        loading="lazy"
+      />
+      <h3>{name}</h3>
+      <p>{tag}</p>
+      <a className={styles.phone} href={`tel:${phone.replace(/\s/g, "")}`}>
+        {phone}
+      </a>
+      {socialLinks.length > 0 && (
+        <div className={styles.social}>
+          {socialLinks.map(({ label, icon, href }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${name} on ${label}`}
+            >
+              <i className={`bx ${icon}`} aria-hidden="true"></i>
+            </a>
+          ))}
         </div>
-      </div>
-      
-    </div>
-  )
+      )}
+    </article>
+  );
 }
 
-export default Member
+export default Member;

@@ -1,18 +1,24 @@
-import React, { useState } from "react";
+import React from "react";
 import styles from "./sponsers.module.css";
 
-const Sponsers = (props) => {
-  const [sponsers] = useState(props.sponsers);
+const Sponsers = ({ sponsers = [] }) => {
+  if (sponsers.length === 0) return null;
 
   return (
-    <div className={`${styles["sponsers"]}`}>
-        <p>EVENT SPONSORED BY</p>
-      {sponsers.map((sponser, index) => (
-        <div className={`${styles["sponser"]}`}>
-          <img src={require(`../../../assests/images/sponsers/${sponser}`)} alt=""></img>
+    <section className={styles.sponsers}>
+      <div className="site-wrap">
+        <h2>Event sponsored by</h2>
+        <div className={styles.logos}>
+          {sponsers.map((sponser) => (
+            <img
+              key={sponser}
+              src={require(`../../../assests/images/sponsers/${sponser}`)}
+              alt={sponser.replace(/\.[^.]+$/, "")}
+            />
+          ))}
         </div>
-      ))}
-    </div>
+      </div>
+    </section>
   );
 };
 

@@ -1,0 +1,55 @@
+/* The portrait photo is two rows tall; with it, 8 or 14 photos fill the grid exactly. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: dense;
+  gap: 12px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--site-radius);
+  background: var(--site-line);
+}
+
+.portrait {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.photo:hover img {
+  transform: scale(1.03);
+}
+
+/* On phones the first photo spans both columns so the grid still closes. */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .photo:first-child {
+    grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img {
+    transition: none;
+  }
+
+  .photo:hover img {
+    transform: none;
+  }
+}

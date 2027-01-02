@@ -1,63 +1,29 @@
 .sponsers {
-  background: url("../../../assests/images/sponser-back.jpg");
-  /* background-color: rgb(154, 148, 148); */
-  background-size: cover;
+  padding: 40px 0;
+  background: var(--site-surface);
+  border-bottom: 1px solid var(--site-line);
   text-align: center;
-  padding-top: 2vw;
-  padding-bottom: 4vw;
 }
 
-.sponsers img {
-  height: 3.5vw;
+.sponsers h2 {
+  margin: 0 0 24px;
+  font-family: var(--site-body);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--site-ink-soft);
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 48px;
+}
+
+.logos img {
   width: auto;
-}
-
-.sponsers p {
-  font-family: "Hind";
-  font-size: 1vw;
-  font-weight: bold;
-}
-
-.sponser {
-  margin: 1vw;
-  padding: 1vw;
-  background-color: rgba(0,0,0,0.07);
-  display: inline-block;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-}
-
-@media screen and (max-width: 720px) {
-  .sponsers p {
-    font-size: 1.4vw;
-  }
-
-  .sponsers img {
-    height: 3.5vw;
-    width: auto;
-  }
-  
-  .sponser{
-    padding: 2vw;
-  }
-}
-
-@media screen and (max-width: 520px) {
-  .sponsers p {
-    font-size: 1.4vw;
-  }
-  .sponsers img {
-    height: 4vw;
-    width: auto;
-    
-  }
-}
-
-@media screen and (max-width: 420px) {
-  .sponsers p {
-    font-size: 2vw;
-  }
-  .sponsers img {
-    height: 5vw;
-    width: auto;
-  }
+  height: 56px;
+  max-width: 180px;
+  object-fit: contain;
 }

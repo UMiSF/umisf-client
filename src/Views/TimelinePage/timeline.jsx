@@ -1,6 +1,7 @@
 import React from 'react';
-import './timeline.css';
-import HeaderPage from "../HeaderPage/HeaderPage";
+import styles from './timeline.module.css';
+import PageHero from '../../common/PageHero/PageHero';
+import heroImage from '../../assests/images/timeline/ClubEvent.jpg';
 import AGE from '../../assests/images/timeline/Age.jpeg';
 import University from '../../assests/images/timeline/university.jpeg';
 import Footer from '../HomePage/Footer/footer';
@@ -20,42 +21,24 @@ const TimelineData = [
   },
 ];
 
-const CompanyTimeline = () => {
-  return (
-    <div>
-    <HeaderPage />
-    <div className="timeline-container">
-
-      <h2 className="timeline-heading">Events</h2>
-
-      <div className="timeline">
-        <div className="timeline-line"></div>
-
-        {TimelineData.map((item, index) => (
-          <div key={index} className={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`}>
-            <div className="timeline-content">
-              <div className="timeline-card text">
-                {item.year && <span className="timeline-year">{item.year}</span>}
-                <h3 className="timeline-title">{item.title}</h3>
-                <p className="timeline-description">{item.description}</p>
-              </div>
+const CompanyTimeline = () => (
+  <div>
+    <PageHero title="Events" image={heroImage} imagePosition="center 20%" />
+    <section className="site-section site-section--surface">
+      <div className={`site-wrap ${styles.events}`}>
+        {TimelineData.map(({ title, description, imageSrc, imageAlt }) => (
+          <article key={title} className={styles.event}>
+            <img src={imageSrc} alt={imageAlt} width="720" height="480" loading="lazy" />
+            <div>
+              <h2 className="site-heading">{title}</h2>
+              <p className="site-text">{description}</p>
             </div>
-            <div className="timeline-dot"></div>
-            <div className="timeline-content">
-              <div className="timeline-card image">
-                <img
-                  src={item.imageSrc}
-                  alt={item.imageAlt}
-                />
-              </div>
-            </div>
-          </div>
+          </article>
         ))}
       </div>
-    </div>
-    <Footer></Footer>
-    </div >
-  );
-};
+    </section>
+    <Footer />
+  </div>
+);
 
 export default CompanyTimeline;

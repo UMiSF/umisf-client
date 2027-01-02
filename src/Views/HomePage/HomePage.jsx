@@ -6,6 +6,7 @@ import Sponsers from "./Sponsers/Sponsers";
 import Why from "./why/why";
 import Gallery from "./Gallery/gallery";
 import Flyer from "./Flyer/flyer";
+import teamPhoto from "../../assests/images/team-image-new-2027.jpg";
 
 const HomePage = () => {
   const [starttingDate] = useState("2026-02-26T08:00:00.000");
@@ -15,8 +16,7 @@ const HomePage = () => {
 
   const [venue] = useState(["MBA Badminton Courts, Colombo"]);
   const [registrationsDeadlines] = useState(["2026-02-14", "2026-02-19"]);
-  const [teamPhoto] = useState("team-image-new-2027.jpg");
-  const [gallery] = useState(["20.jpg", "21.jpg", "22.jpg", "23.jpg", "25.jpg", "24.jpg",  "26.jpg", "28.jpg"]);
+  const [gallery] = useState(["20.jpg", "21.jpg", "26.jpg", "22.jpg", "23.jpg", "25.jpg", "24.jpg", "28.jpg"]);
   const [sponsers] = useState([]);
 
   useEffect(() => {

@@ -1,63 +1,69 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import logo from "../../../assests/images/umisf_logo.png";
 import styles from "./footer.module.css";
 
-function Footer() {
-  //year
-  return (
-    <div>
-      <div className={`${styles["footer-container"]}`}>
-        <div className={`${styles["footer-left"]}`}>
-          <img src={require("../../../assests/images/umisf_logo.png")} alt="" />
-          <div className={`${styles["quick-tabs"]}`}>
-            <a href="/">Home</a>|<a href="/about">About</a>|
-            <a href="/draws">Draws</a><br />
-            <a href="/photos">Gallery</a>|
-            <a href="/contact-us">Contact Us</a>
-          </div>
-        </div>
-        <hr />
-        <div className={`${styles["footer-middle"]}`}>
-          {/* <div className={`${styles["center-row"]}`}>
-            <i class="bx bx-current-location" style={{ color: "#ffffff" }}></i>
-            <p>University of Moratuwa, Bandaranayake Mawatha, Moratuwa 10400</p>
-          </div> */}
-          <div className={`${styles["center-row"]}`}>
-            <i class="bx bx-phone" style={{ color: "#ffffff" }}></i>
-            <p> 070 655 0022 (Hotline)</p>
-          </div>
-          <div className={`${styles["center-row"]}`}>
-          <i class='bx bx-link-external' style={{color:'#ffffff'}} ></i>
-            <p>
-              <a className={`${styles["uom-email"]}`} href="/" rel="noreferrer">
-                UMISF
-              </a>
-            </p>
-          </div>
-        </div>
-        <hr />
-        <div className={`${styles["footer-right"]}`}>
-          <h6>About</h6>
-          <p>
-            UMiSF is the annual badminton tournament organized
-            by Mora Badminton. 
-          </p>
-          <div className={`${styles["footer-icons"]}`}>
-            <a href="https://www.instagram.com/_umisf_?igsh=MTJmdW9wdWJocHk4NA==" target="_blank" rel="noopener noreferrer">
-              <i className="bx bxl-instagram"></i>
+const QUICK_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/draws", label: "Draws" },
+  { to: "/Timeline", label: "Events" },
+  { to: "/photos", label: "Gallery" },
+  { to: "/contact-us", label: "Contact Us" },
+];
+
+const SOCIAL_LINKS = [
+  {
+    label: "UMiSF on Instagram",
+    icon: "bxl-instagram",
+    url: "https://www.instagram.com/_umisf_?igsh=MTJmdW9wdWJocHk4NA==",
+  },
+  {
+    label: "UMiSF on Facebook",
+    icon: "bxl-facebook",
+    url: "https://www.facebook.com/share/1J4dHU361j/?mibextid=wwXIfr",
+  },
+  {
+    label: "University of Moratuwa on Twitter",
+    icon: "bxl-twitter",
+    url: "https://twitter.com/MoratuwaUni",
+  },
+];
+
+const Footer = () => (
+  <footer className={styles.footer}>
+    <div className={`site-wrap ${styles.columns}`}>
+      <div>
+        <img src={logo} alt="UMiSF" width="64" height="64" />
+        <p>UMiSF is the annual badminton tournament organized by Mora Badminton.</p>
+      </div>
+      <nav aria-label="Footer" className={styles.links}>
+        {QUICK_LINKS.map(({ to, label }) => (
+          <Link key={to} to={to}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <div>
+        <a className={styles.hotline} href="tel:+94706550022">
+          <span>Hotline</span>
+          070 655 0022
+        </a>
+        <div className={styles.social}>
+          {SOCIAL_LINKS.map(({ label, icon, url }) => (
+            <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
+              <i className={`bx ${icon}`} aria-hidden="true"></i>
             </a>
-            <a href="https://www.facebook.com/share/1J4dHU361j/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-              <i className="bx bxl-facebook"></i>
-            </a>
-            <a href="https://twitter.com/MoratuwaUni" target="_blank" rel="noopener noreferrer">
-              <i className="bx bxl-twitter"></i>
-            </a>
-          </div>
+          ))}
         </div>
       </div>
-
-      <div className={`${styles["bottom-row"]}`}>Copyright © 2026 developers@umisf.web</div>
     </div>
-  );
-}
+    <div className="site-wrap">
+      <div className={styles.bottom}>
+        © {new Date().getFullYear()} UMiSF. developers@umisf.web
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

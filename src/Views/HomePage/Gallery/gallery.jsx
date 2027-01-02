@@ -1,58 +1,20 @@
 import React from "react";
-import styles from "./gallery.module.css";
 import { Link } from "react-router-dom";
+import PhotoGrid from "../../../common/PhotoGrid/PhotoGrid";
+import styles from "./gallery.module.css";
 
-function Gallery(props) {
-  const gallery = props.gallery ?? [];
-  return (
-      <div className={`${styles["gallery-container"]}`}>
-        <div className={`${styles["gallery-title"]}`}>
-        OUR <p style={{ display: "inline-block", color: "#025373" }}>GALLERY</p>
-      </div>
-      <div className={`${styles["gallery-box"]}`}>
-        <div className={`${styles["gallery-box-row"]}`}>
-          {gallery.slice(0, 3).map((image, index) => (
-            <figure key={`${image}-${index}`} className='bg-image hover-zoom'>
-              <img
-                src={require(`../../../assests/images/gallery/${image}`)}
-                alt="UMiSF gallery"
-                loading="lazy"
-              />
-            </figure>
-          ))}
-        </div>
-
-        <div className={`${styles["gallery-box-row"]}`}>
-          {gallery.slice(3, 6).map((image, index) => (
-            <figure key={`${image}-${index + 3}`} className='bg-image hover-zoom'>
-              <img
-                src={require(`../../../assests/images/gallery/${image}`)}
-                alt="UMiSF gallery"
-                loading="lazy"
-              />
-            </figure>
-          ))}
-        </div>
-
-        <div className={`${styles["gallery-box-row"]}`}>
-          {gallery.slice(6, 9).map((image, index) => (
-            <figure key={`${image}-${index + 6}`} className='bg-image hover-zoom'>
-              <img
-                src={require(`../../../assests/images/gallery/${image}`)}
-                alt="UMiSF gallery"
-                loading="lazy"
-              />
-            </figure>
-          ))}
-        </div>
-      </div>
-      <div className={`${styles["gallery-view-more"]}`}>
-        <Link to="/photos" type="button">
-          View More
+const Gallery = ({ gallery = [] }) => (
+  <section className="site-section">
+    <div className="site-wrap">
+      <div className={styles.head}>
+        <h2 className="site-heading">Our Gallery</h2>
+        <Link to="/photos" className="site-btn site-btn--outline">
+          View All Photos
         </Link>
       </div>
+      <PhotoGrid photos={gallery} />
     </div>
-  );
-}
+  </section>
+);
 
 export default Gallery;

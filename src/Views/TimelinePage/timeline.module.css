@@ -1,0 +1,28 @@
+.events {
+  display: grid;
+  gap: clamp(48px, 7vw, 88px);
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 28px clamp(32px, 6vw, 80px);
+}
+
+.event img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--site-radius);
+}
+
+.event h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+}
+
+@media (max-width: 860px) {
+  .event {
+    grid-template-columns: 1fr;
+  }
+}

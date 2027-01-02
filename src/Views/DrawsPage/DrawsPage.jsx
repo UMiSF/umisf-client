@@ -1,6 +1,13 @@
 import React from "react";
-import Header from "../HeaderPage/HeaderPage";
+import PageHero from "../../common/PageHero/PageHero";
+import Footer from "../HomePage/Footer/footer";
+import heroImage from "../../assests/images/draws.jpg";
 import styles from "./drawsPage.module.css";
+
+// "#" marks a document that has not been published yet.
+const isPublished = (url) => Boolean(url) && url !== "#";
+
+const GUIDELINES_URL = "#";
 
 const DrawsPage = () => {
   const draws = [
@@ -28,61 +35,46 @@ const DrawsPage = () => {
 
   return (
     <>
-      <div className={`${styles["headerDiv"]}`}>
-        <Header />
-
-        <div className={`${styles["UMiSF-container"]}`}>
-          <h1>Draws and Entries</h1>
-        </div>
-      </div>
-      <div className={`${styles["draws-entries--container"]}`}>
-        <div className={`${styles["tournament-schedule"]}`}>
-          <img src={require("../../assests/images/point.png")} alt="" />
-          {"Kindly refer to the draws and "}
-          <a href="#" target="_blank" rel="noreferrer">
-            Guidelines (PDF)
-          </a>
-          {" for your perusal."}
-          <p>
-            Location : MBA Badminton Courts, Colombo
-          </p>
-        </div>
-        <div className={`${styles["draws-container"]}`}>
-          <div className={`${styles["title"]}`}>Draws & Schedule</div>
-          <p className={styles["draws-note"]}>
-            Age Group, University Individual, and University Team draws and schedules are available below.
-          </p>
-          <div className={`${styles["tiles"]} row`}>
-            {draws.map((draw, index) => (
-              <div key={index} className={`${styles["tile"]} col-lg-3 col-md-4 col-sm-12`}>
-                <div className={`${styles["tile-data"]}`}>
-                  <p>{draw.name}</p>
-                </div>
-                <div className={`${styles["tile-pdf"]}`}>
-                  <a href={draw.url} target="_blank" rel="noreferrer">
-                    View {draw.label || `${draw.name} draws`}
+      <PageHero
+        title="Draws and Entries"
+        intro="Location: MBA Badminton Courts, Colombo"
+        image={heroImage}
+      />
+      <section className="site-section">
+        <div className="site-wrap">
+          <h2 className="site-heading">Draws &amp; Schedule</h2>
+          <ul className={styles.list}>
+            {draws.map(({ name, label, url }) => (
+              <li key={name}>
+                <h3>{name}</h3>
+                {isPublished(url) ? (
+                  <a href={url} target="_blank" rel="noreferrer" className="site-btn site-btn--primary">
+                    View {label}
                   </a>
-                </div>
-              </div>
+                ) : (
+                  <span className={styles.pending}>Not published yet</span>
+                )}
+              </li>
             ))}
-          </div>
+            <li>
+              <h3>Guidelines (PDF)</h3>
+              {isPublished(GUIDELINES_URL) ? (
+                <a
+                  href={GUIDELINES_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="site-btn site-btn--primary"
+                >
+                  View Guidelines
+                </a>
+              ) : (
+                <span className={styles.pending}>Not published yet</span>
+              )}
+            </li>
+          </ul>
         </div>
-      </div>
-
-      {/* {draws.length == 0 ? (
-        <NotAvailablePage publishedDate={publishedDate} />
-      ) : (
-        <div className={`${styles["content-container"]}`}>
-          <Grid container>
-            <Grid item container m={2} justifyContent="center">
-              <Card variant="elevation" elevation={3} sx={{ overflow: "auto", display: "flex" }}>
-                <Draw rounds={rounds} />
-              </Card>
-            </Grid>
-            <Footer />
-          </Grid>
-        </div>
-      )} */}
+      </section>
+      <Footer />
     </>
   );
 };
