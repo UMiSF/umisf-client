@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './timeline.module.css';
+import Reveal from '../../common/motion/Reveal';
 import PageHero from '../../common/PageHero/PageHero';
 import heroImage from '../../assests/images/timeline/ClubEvent.jpg';
 import AGE from '../../assests/images/timeline/Age.jpeg';
@@ -27,13 +28,13 @@ const CompanyTimeline = () => (
     <section className="site-section site-section--surface">
       <div className={`site-wrap ${styles.events}`}>
         {TimelineData.map(({ title, description, imageSrc, imageAlt }) => (
-          <article key={title} className={styles.event}>
+          <Reveal as="article" key={title} className={styles.event}>
             <img src={imageSrc} alt={imageAlt} width="720" height="480" loading="lazy" />
             <div>
               <h2 className="site-heading">{title}</h2>
               <p className="site-text">{description}</p>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>

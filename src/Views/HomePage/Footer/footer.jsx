@@ -35,7 +35,10 @@ const Footer = () => (
     <div className={`site-wrap ${styles.columns}`}>
       <div>
         <img src={logo} alt="UMiSF" width="64" height="64" />
-        <p>UMiSF is the annual badminton tournament organized by Mora Badminton.</p>
+        <p>
+          UMiSF is the annual badminton tournament organized by the badminton team of the
+          University of Moratuwa.
+        </p>
       </div>
       <nav aria-label="Footer" className={styles.links}>
         {QUICK_LINKS.map(({ to, label }) => (

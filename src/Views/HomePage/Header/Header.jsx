@@ -14,6 +14,8 @@ import image32 from "../../../assests/images/gallery/32.jpg";
 const BACKGROUND_IMAGES = [image30, image31, image32, image29, image20];
 const SLIDE_INTERVAL_MS = 5000;
 
+const TITLE = "UMiSF";
+
 const prefersReducedMotion = () =>
   Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
 
@@ -44,8 +46,18 @@ const Header = () => {
       <HeaderPage />
 
       <div className={`site-wrap ${styles.content}`}>
-        <h1 translate="no">UMiSF</h1>
-        <p>University of Moratuwa International Shuttlers’ Fest</p>
+        <h1 translate="no" aria-label={TITLE}>
+          {[...TITLE].map((letter, index) => (
+            <span key={letter} aria-hidden="true" style={{ "--order": index }}>
+              {letter}
+            </span>
+          ))}
+        </h1>
+        <p>
+          University of Moratuwa International Shuttlers’ Fest.
+          <br />
+          Organized by the University of Moratuwa badminton team.
+        </p>
         <div className={styles.actions}>
           {REGISTRATIONS_OPEN ? (
             <RegisterMenu className="site-btn site-btn--accent" opensUpward />

@@ -1,4 +1,5 @@
 import React from "react";
+import Reveal from "../motion/Reveal";
 import styles from "./photoGrid.module.css";
 
 const PORTRAIT_PHOTOS = ["26.jpg"];
@@ -7,8 +8,9 @@ const PORTRAIT_PHOTOS = ["26.jpg"];
 const PhotoGrid = ({ photos }) => (
   <div className={styles.grid}>
     {photos.map((photo, index) => (
-      <div
+      <Reveal
         key={photo}
+        order={index % 3}
         className={`${styles.photo} ${PORTRAIT_PHOTOS.includes(photo) ? styles.portrait : ""}`}
       >
         <img
@@ -16,7 +18,7 @@ const PhotoGrid = ({ photos }) => (
           alt={`UMiSF match day, ${index + 1} of ${photos.length}`}
           loading="lazy"
         />
-      </div>
+      </Reveal>
     ))}
   </div>
 );

@@ -6,10 +6,8 @@ import photo2019 from "../../assests/images/2019.jpeg";
 import photo2020 from "../../assests/images/2020.jpeg";
 import photo2023 from "../../assests/images/2023.jpg";
 import photo2026 from "../../assests/images/2026.jpg";
-import captainMale from "../../assests/images/captain-male-2027-web.jpg";
-import captainFemale from "../../assests/images/captain-female-2027-web.jpg";
-import viceCaptainMale from "../../assests/images/viceCaptain-male-2027-web.jpg";
-import viceCaptainFemale from "../../assests/images/viceCaptain-female-2027-web.jpg";
+import { COMMITTEE_MESSAGES } from "../../constants/committeeMessages";
+import Reveal from "../../common/motion/Reveal";
 import styles from "./aboutPage.module.css";
 
 const TARGETS = [
@@ -26,37 +24,6 @@ const PAST_TOURNAMENTS = [
   { year: "2020", photo: photo2020 },
   { year: "2023", photo: photo2023 },
   { year: "2026", photo: photo2026 },
-];
-
-const COMMITTEE_MESSAGES = [
-  {
-    name: "Tharusha Madhubanu",
-    role: "Captain",
-    photo: captainMale,
-    message:
-      "I believe that UMISF is a great opportunity, especially for university as well as school players to flaunt their abilities and engage in a friendly rivalry. It is a prestigious event, and we are thrilled to hold it this year. We are eagerly counting down the days for great tournament filled with lasting experiences.",
-  },
-  {
-    name: "Chenali Ranawana",
-    role: "Captain",
-    photo: captainFemale,
-    message:
-      "UMISF is not just about winning, but also about enjoying the game and having fun. With the intention of creating an atmosphere that fosters healthy competition and mutual respect among all players, we encourage all badminton enthusiasts to participate in this tournament and take advantage of this opportunity.",
-  },
-  {
-    name: "Thamindu Ubeysekara",
-    role: "Vice Captain",
-    photo: viceCaptainMale,
-    message:
-      "UMISF is not just about competition; it’s about passion, sportsmanship, and unforgettable moments on the court. Embrace the challenge, respect your opponents, and enjoy every rally. Whether you play to win or for the love of the game, this tournament is your chance to shine. Join us and make history!",
-  },
-  {
-    name: "Sithmi Ranathunga",
-    role: "Vice Captain",
-    photo: viceCaptainFemale,
-    message:
-      "UMISF is where the unexpected happens. New rivalries, new friendships, and moments that stick with you. This is your stage. Step in, play your game, and leave a mark.",
-  },
 ];
 
 const AboutPage = () => (
@@ -96,11 +63,11 @@ const AboutPage = () => (
           UMISF has been a long-standing event, spanning back to its inception in 2007. The tournament is carried out with the primary intention of providing a platform for badminton players to connect, compete, and hone their skills. Teams from India and Malaysia have participated in UMISF in 2011, marking a milestone in the history of university sports. For over a decade we were able to conduct this tournament successfully with the participation of 1000+ players in most of the years. In 2024, we proudly expanded our horizons by introducing Novices men's badminton championship to the tournament and we're confident that this year's events will be a huge success too.
         </p>
         <div className={styles.years}>
-          {PAST_TOURNAMENTS.map(({ year, photo }) => (
-            <div key={year}>
+          {PAST_TOURNAMENTS.map(({ year, photo }, index) => (
+            <Reveal key={year} order={index}>
               <img src={photo} alt={`UMiSF ${year}`} loading="lazy" />
               <h3>{year}</h3>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -113,15 +80,15 @@ const AboutPage = () => (
           Badminton has always been a popular sport among the undergraduate community of our university. Since the inauguration of this annual tournament in 2007, we have expanded our horizons. It was indeed a success for us to reach the 1000 plus mark in the number of participants. UMiSF is a great platform to showcase the potential of youngsters, university students, and staff members, and with the latest updates on the Open Club Event and School Team Event, it is expanding more than ever before.We wish the participants the best of luck for the tournament and hope everyone will enjoy it.
         </p>
         <div className={styles.messages}>
-          {COMMITTEE_MESSAGES.map(({ name, role, photo, message }) => (
-            <article key={name} className={styles.message}>
+          {COMMITTEE_MESSAGES.map(({ name, role, photo, message }, index) => (
+            <Reveal as="article" key={name} order={index % 2} className={styles.message}>
               <img src={photo} alt={name} width="750" height="1000" loading="lazy" />
               <div>
                 <p>{message}</p>
                 <h3>{name}</h3>
                 <span>{role}</span>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

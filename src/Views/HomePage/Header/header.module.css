@@ -38,11 +38,13 @@ p {
   background-size: cover;
   background-position: center;
   opacity: 0;
-  transition: opacity 1.2s ease-in-out;
+  transform: scale(1);
+  transition: opacity 1.2s ease-in-out, transform 7s ease-out;
 }
 
 .active {
   opacity: 1;
+  transform: scale(1.07);
 }
 
 .content {
@@ -102,6 +104,28 @@ p {
   color: var(--site-dark);
 }
 
+/* Entrance: letters rise one after another, then the text and buttons follow. */
+.content h1 span {
+  display: inline-block;
+  font: inherit;
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--order) * 80ms) backwards;
+}
+
+.content p {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 480ms backwards;
+}
+
+.actions {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 620ms backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+
 @media (min-width: 860px) {
   .content p {
     max-width: none;
@@ -122,5 +146,12 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .slide {
     transition: none;
+    transform: none;
+  }
+
+  .content h1 span,
+  .content p,
+  .actions {
+    animation: none;
   }
 }

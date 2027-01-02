@@ -1,0 +1,133 @@
+.rally {
+  overflow: hidden;
+}
+
+.court {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.floor,
+.net,
+.trail,
+.ribs {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.floor,
+.net {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 2;
+}
+
+.trail {
+  stroke: var(--site-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.shuttle {
+  offset-path: path("M40 190 C 200 -30, 560 -30, 745 176");
+  offset-distance: 0%;
+  offset-rotate: auto;
+}
+
+.feathers {
+  fill: #fff;
+}
+
+.ribs {
+  stroke: #9fb8be;
+  stroke-width: 1.2;
+}
+
+.cork {
+  fill: var(--site-accent);
+}
+
+.playing .trail {
+  animation: draw 1.9s cubic-bezier(0.2, 0.6, 0.4, 1) 0.2s forwards;
+}
+
+.playing .shuttle {
+  animation: fly 1.9s cubic-bezier(0.2, 0.6, 0.4, 1) 0.2s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fly {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each milestone lands as the shuttlecock passes above it. */
+.milestones li {
+  font-family: var(--site-body);
+  font-size: 1.125rem;
+  color: var(--site-on-dark-soft);
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(300ms + var(--order) * 450ms);
+}
+
+.playing .milestones li {
+  opacity: 1;
+  transform: none;
+}
+
+.milestones strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--site-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .milestones {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail,
+  .playing .trail {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .shuttle,
+  .playing .shuttle {
+    animation: none;
+    offset-distance: 100%;
+  }
+
+  .milestones li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

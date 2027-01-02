@@ -1,4 +1,5 @@
 import React from "react";
+import Reveal from "../../../common/motion/Reveal";
 import styles from "./meetteam.module.css";
 
 const MeetTeam = ({ teamPhoto }) => (
@@ -10,7 +11,7 @@ const MeetTeam = ({ teamPhoto }) => (
       height="1365"
       loading="lazy"
     />
-    <div className={styles.copy}>
+    <Reveal className={styles.copy}>
       <h2 className="site-heading">Our Team</h2>
       <p>
         Our team is a family, that consists of dynamic and diverse individuals with a close-knit
@@ -21,7 +22,7 @@ const MeetTeam = ({ teamPhoto }) => (
         trust that strengthens our team and helps us to achieve our goals both individually and as
         a collective unit.
       </p>
-    </div>
+    </Reveal>
   </section>
 );
 

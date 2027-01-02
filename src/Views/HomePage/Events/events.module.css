@@ -1,0 +1,121 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.cell {
+  grid-column: span 5;
+}
+
+.cell:nth-child(4n + 1),
+.cell:nth-child(4n) {
+  grid-column: span 7;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(320px, 32vw, 420px);
+  overflow: hidden;
+  border-radius: var(--site-radius);
+  background: var(--site-dark);
+  color: #fff;
+  text-decoration: none;
+}
+
+.card:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(1, 35, 38, 0.95), rgba(1, 35, 38, 0.55) 45%, rgba(1, 35, 38, 0) 80%);
+}
+
+.card:hover img,
+.card:focus-visible img {
+  transform: scale(1.05);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(20px, 2.5vw, 32px);
+}
+
+.copy h3 {
+  margin: 0;
+  font-family: var(--site-display);
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.copy p {
+  margin: 8px 0 14px;
+  max-width: 40ch;
+  font-family: var(--site-body);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #e3eef0;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--site-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--site-accent);
+}
+
+.action i {
+  font-size: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .action i,
+.card:focus-visible .action i {
+  transform: translateX(8px);
+}
+
+@media (max-width: 760px) {
+  .cell,
+  .cell:nth-child(4n + 1),
+  .cell:nth-child(4n) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card img,
+  .action i {
+    transition: none;
+  }
+
+  .card:hover img,
+  .card:focus-visible img,
+  .card:hover .action i,
+  .card:focus-visible .action i {
+    transform: none;
+  }
+}

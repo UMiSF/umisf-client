@@ -1,0 +1,133 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 32px clamp(32px, 6vw, 88px);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--site-radius);
+  animation: portraitIn 0.6s ease-out;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-family: var(--site-body);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--site-ink-soft);
+}
+
+.quote {
+  min-height: 15rem;
+  margin: 0;
+  animation: quoteIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quote blockquote {
+  margin: 0 0 24px;
+  font-family: var(--site-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--site-ink);
+  text-wrap: balance;
+}
+
+.quote figcaption {
+  font-family: var(--site-body);
+  font-size: 1.0625rem;
+  color: var(--site-ink-soft);
+}
+
+.quote strong {
+  display: block;
+  font-weight: 600;
+  color: var(--site-primary);
+}
+
+.faces {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.faces button {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.faces button:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.faces button[aria-pressed="true"] {
+  border-color: var(--site-primary);
+  opacity: 1;
+}
+
+.faces img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 50%;
+  transform: scale(1.9);
+  transform-origin: 52% 30%;
+}
+
+@keyframes portraitIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes quoteIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .quote {
+    min-height: 13rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait,
+  .quote {
+    animation: none;
+  }
+
+  .faces button {
+    transition: none;
+  }
+
+  .faces button:hover {
+    transform: none;
+  }
+}

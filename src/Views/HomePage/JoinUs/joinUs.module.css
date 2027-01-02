@@ -1,0 +1,45 @@
+.join {
+  padding: clamp(56px, 8vw, 96px) 0;
+  background: var(--site-accent);
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+}
+
+.copy {
+  flex: 1 1 min(480px, 100%);
+}
+
+.join h2 {
+  margin: 0 0 8px;
+  font-family: var(--site-display);
+  font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--site-dark);
+}
+
+.join p {
+  margin: 0;
+  font-family: var(--site-body);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  color: var(--site-dark);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.join a:focus-visible,
+.join button:focus-visible {
+  outline-color: var(--site-dark);
+}

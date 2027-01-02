@@ -2,6 +2,7 @@ import React from "react";
 import { Routes, Route, BrowserRouter, Navigate } from "react-router-dom";
 
 // Route imports
+import ScrollToTop from "../common/ScrollToTop/ScrollToTop";
 import HomePage from "../Views/HomePage/HomePage";
 import AboutPage from "../Views/AboutPage/AboutPage";
 import ContactUsPage from "../Views/ContactUsPage/ContactUs";
@@ -70,6 +71,7 @@ export default function AppRouter() {
       }}
     >
       <>
+        <ScrollToTop />
         <Routes>
           <Route exact path="/" element={<HomePage />} />
           <Route path="home" element={<HomePage />} />

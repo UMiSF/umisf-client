@@ -32,3 +32,24 @@
   font-weight: 400;
   color: var(--site-on-dark-soft);
 }
+
+.content > * {
+  animation: pageRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.content > p {
+  animation-delay: 120ms;
+}
+
+@keyframes pageRise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content > * {
+    animation: none;
+  }
+}

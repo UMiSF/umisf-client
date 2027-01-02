@@ -5,6 +5,10 @@ import Footer from "./Footer/footer";
 import Sponsers from "./Sponsers/Sponsers";
 import Why from "./why/why";
 import Gallery from "./Gallery/gallery";
+import Rally from "./Rally/Rally";
+import Events from "./Events/Events";
+import Voices from "./Voices/Voices";
+import JoinUs from "./JoinUs/JoinUs";
 import Flyer from "./Flyer/flyer";
 import teamPhoto from "../../assests/images/team-image-new-2027.jpg";
 
@@ -39,8 +43,12 @@ const HomePage = () => {
       )}
       <Sponsers sponsers={sponsers} />
       <Why />
+      <Rally />
+      <Events />
       <MeetTeam teamPhoto={teamPhoto} />
+      <Voices />
       <Gallery gallery={gallery} />
+      <JoinUs />
       {/* {showContent && <CountDownTimer startingDate={starttingDate} />} */}
       <Footer />
     </div>
